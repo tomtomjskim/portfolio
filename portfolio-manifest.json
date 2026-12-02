@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "content_role": "canonical-public-portfolio-source",
   "source_repository": "tomtomjskim/portfolio",
   "default_branch": "main",
@@ -35,68 +35,122 @@
   "cases": [
     {
       "order": 1,
+      "id": "practical-ai-automation",
+      "slug": "practical-ai-automation",
+      "title": "언어팩 번역 초안과 파일 변환을 나누기",
+      "file": "cases/practical-ai-automation.md",
+      "classification": "sanitized-actual-work",
+      "tracks": [
+        "ai-assisted-internal-tools"
+      ],
+      "summary": "언어마다 번역 결과를 복사해 코드에 넣는 작업이 반복됐습니다. 로컬 LLM이 초안을 만들면 별도 프로그램이 PHP 언어팩과 JSON 파일을 만들고, 사람은 번역을 검수한 뒤 최종 반영했습니다. 프론트 개발자가 실제 언어팩 작업에서 이 흐름을 반복 사용했습니다.",
+      "meta": [
+        {
+          "label": "분류",
+          "value": "AI 적용 사례"
+        },
+        {
+          "label": "범위",
+          "value": "다국어 UI 언어팩"
+        },
+        {
+          "label": "사용자",
+          "value": "팀 프론트 개발자"
+        },
+        {
+          "label": "설명 방식",
+          "value": "단일 업무 흐름을 다룬 설명"
+        }
+      ],
+      "evidence_refs": [
+        "EV-LOCAL-I18N"
+      ]
+    },
+    {
+      "order": 2,
       "id": "commerce-change-impact",
       "slug": "commerce-change-impact",
-      "title": "커머스·물류 변경 영향 분석",
+      "title": "커머스·물류 상태 변경 경로를 따라가기",
       "file": "cases/commerce-change-impact.md",
       "classification": "sanitized-actual-work",
       "tracks": [
         "general-backend",
         "commerce-logistics"
       ],
-      "question": "사용자에게 보이는 한 화면의 상태가 DB·관리자·batch·외부 연동에 걸쳐 만들어질 때, 변경 범위를 어떻게 정할 것인가?",
-      "card": {
-        "problem": "화면 증상이 DB 상태·관리자·배치·외부 연동까지 이어짐",
-        "decision": "화면 수정 전에 상태 변경 주체와 후속 영향을 추적",
-        "evidence": "비식별화한 실무 사례와 프로젝트 검수 범위"
-      },
+      "summary": "화면에 표시되는 상태는 관리자 처리나 배치, 외부 물류 응답 이후에도 달라질 수 있습니다. 어떤 경로에서 상태가 바뀌고 어떤 처리가 이어지는지 확인해 변경 범위를 산정했습니다.",
+      "meta": [
+        {
+          "label": "분류",
+          "value": "업무 사례"
+        },
+        {
+          "label": "범위",
+          "value": "커머스·물류 시스템"
+        },
+        {
+          "label": "설명 방식",
+          "value": "여러 실무 경험을 묶은 설명"
+        }
+      ],
       "evidence_refs": [
         "EV-CAREER-COMMERCE"
       ]
     },
     {
-      "order": 2,
+      "order": 3,
       "id": "mes-requirement-modeling",
       "slug": "mes-requirement-modeling",
-      "title": "제조 MES 요구사항 모델링",
+      "title": "MES 작업 순서를 입력·상태 조건으로 정리하기",
       "file": "cases/mes-requirement-modeling.md",
       "classification": "sanitized-actual-work",
       "tracks": [
         "general-backend",
         "mes-internal-systems"
       ],
-      "question": "“화면을 바꿔 달라”는 현장 요청이 실제로는 입력 순서·상태·조회·통계·권한·DB 관계의 변경일 때, 무엇을 기준으로 시스템 요구사항을 정의할 것인가?",
-      "card": {
-        "problem": "“화면 변경” 요청이 상태·조회·통계·권한 규칙을 숨김",
-        "decision": "실제 작업 순서를 시스템 조건으로 분해",
-        "evidence": "비식별화한 실무 사례와 현장 도입·지원 범위"
-      },
+      "summary": "현장의 화면 변경 요청에는 작업 절차나 데이터 기준의 변경이 포함될 수 있습니다. 실제 작업 순서를 입력·조회·상태 조건으로 정리하고 화면과 DB의 변경 범위를 산정했습니다.",
+      "meta": [
+        {
+          "label": "분류",
+          "value": "업무 사례"
+        },
+        {
+          "label": "참여",
+          "value": "MES 개발·현장 도입·교육·원격지원"
+        },
+        {
+          "label": "설명 방식",
+          "value": "여러 실무 경험을 묶은 설명"
+        }
+      ],
       "evidence_refs": [
         "EV-CAREER-MES"
       ]
-    },
-    {
-      "order": 3,
-      "id": "practical-ai-automation",
-      "slug": "practical-ai-automation",
-      "title": "실무형 AI 자동화",
-      "file": "cases/practical-ai-automation.md",
-      "classification": "sanitized-actual-work-with-public-rnd-support",
-      "tracks": [
-        "ai-assisted-internal-tools",
-        "general-backend"
-      ],
-      "question": "AI를 사용할 수 있는 업무라고 해서 전부 AI에 맡겨야 하는가? 자연어 처리, 규칙 기반 코드, 사람 검수의 책임을 어디서 나눌 것인가?",
-      "card": {
-        "problem": "번역·복사·언어팩 반영이 반복되고 소형 모델에 한계가 있음",
-        "decision": "자연어는 로컬 LLM, 파일 변환은 규칙 기반 코드, 최종 판단은 사람",
-        "evidence": "실제 반복 사용한 언어팩 작업 흐름과 공개 검증 원칙"
-      },
-      "evidence_refs": [
-        "EV-LOCAL-I18N",
-        "EV-CODEX-WORKFLOW",
-        "EV-STACKFORGE"
-      ]
     }
-  ]
+  ],
+  "site": {
+    "intro": [
+      "커머스·물류·MES 업무시스템을 PHP/MySQL로 개발·운영해 왔습니다.",
+      "업무 흐름에서 AI가 맡을 일과 사람이 판단할 일을 나누는 사내 AX 업무를 하려 합니다."
+    ],
+    "role": "PHP/MySQL 백엔드 개발자",
+    "about": [
+      "커머스에서는 상품·재고·주문·결제·클레임·배송과 관리자·API 기능을 다뤘습니다.",
+      "물류에서는 입고·출고·배송비·통관·운송장 기능을 다뤘습니다.",
+      "MES에서는 생산·공정·품질·재고 기능 개발과 현장 도입·교육·원격지원에 참여했습니다."
+    ],
+    "public_work": [
+      {
+        "evidence_ref": "EV-HARNESS-KIT",
+        "title": "harness-kit",
+        "repository": "https://github.com/tomtomjskim/harness-kit",
+        "summary": "지침, Hook, 권한, 작업 흐름을 모듈로 관리하고 규칙에 따라 설정을 생성하는 도구입니다."
+      },
+      {
+        "evidence_ref": "EV-CODEX-WORKFLOW",
+        "title": "codex-workflow-skills",
+        "repository": "https://github.com/tomtomjskim/codex-workflow-skills",
+        "summary": "작업 범위를 잡고, 근거를 바탕으로 독립 검토를 진행하며, 완료 조건을 확인하는 작업 규칙입니다."
+      }
+    ]
+  }
 }

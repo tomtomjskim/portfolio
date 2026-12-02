@@ -13,19 +13,19 @@ PHP/MySQL 기반 커머스·물류·MES 업무시스템을 개발·운영해 온
 
 ## 업무 사례
 
-### 커머스·물류 변경 영향 분석
+### 커머스·물류 상태 변경 경로를 따라가기
 
 사용자 화면, 관리자 기능, DB 상태, batch/cron과 외부 API가 함께 움직이는 기능의 변경 범위를 다룬 사례입니다.
 
 [문서 보기](cases/commerce-change-impact.md)
 
-### 제조 MES 요구사항 모델링
+### MES 작업 순서를 입력·상태 조건으로 정리하기
 
 현장의 화면 요청을 입력·조회·상태·통계·권한·DB 규칙으로 정리한 사례입니다.
 
 [문서 보기](cases/mes-requirement-modeling.md)
 
-### 실무형 AI 자동화
+### 언어팩 번역 초안과 파일 변환을 나누기
 
 로컬 LLM 번역 초안, PHP·JSON 변환 프로그램과 사람 검수를 나눠 실제 언어팩 작업에 사용한 사례입니다.
 
@@ -47,9 +47,9 @@ PHP/MySQL 기반 커머스·물류·MES 업무시스템을 개발·운영해 온
 
 ## 세부 문서
 
-- 백엔드 경력 관점: [PORTFOLIO.md](PORTFOLIO.md)
-- AI 활용·내부 도구 관점: [PORTFOLIO-AX.md](PORTFOLIO-AX.md)
-- 근거의 종류와 확인 범위: [EVIDENCE.md](EVIDENCE.md)
-- 공개 범위: [docs/PUBLIC-BOUNDARY.md](docs/PUBLIC-BOUNDARY.md)
+- [백엔드 경력 관점](PORTFOLIO.md)
+- [AI 활용·내부 도구 관점](PORTFOLIO-AX.md)
+- [근거의 종류와 확인 범위](EVIDENCE.md)
+- [공개 범위](docs/PUBLIC-BOUNDARY.md)
 
-GitHub 프로필: <https://github.com/tomtomjskim>
+[GitHub 프로필](https://github.com/tomtomjskim)
