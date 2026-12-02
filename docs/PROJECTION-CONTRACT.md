@@ -18,13 +18,13 @@ GitHub Pages는 이 저장소의 내용을 읽어 보여주는 화면 계층입�
 | 전체 사례 원문 | `cases/*.md` |
 | 백엔드·AI 활용 관점별 선택 | `PORTFOLIO.md`, `PORTFOLIO-AX.md` |
 | 사이트 소개·역할·경력 소개·공개 개발 자료 목록 | `portfolio-manifest.json`의 `site` |
-| 근거 상태와 한계 | `EVIDENCE.md` |
+| 공개 근거 상태와 확인 범위 | `EVIDENCE.md` |
 | 공개·비공개 기준 | `docs/PUBLIC-BOUNDARY.md` |
 | 화면 구성·스타일·경로 | GitHub Pages 저장소 |
 
-웹사이트는 사례 목록에 `cases[].title`, `cases[].summary`, `cases[].meta`를 사용하고, 상세 페이지는 사례 원문을 읽어 표시합니다. 상세 페이지의 근거 링크는 원문의 `근거` 절을 따릅니다.
+웹사이트는 사례 목록에 `cases[].title`, `cases[].summary`, `cases[].meta`를 사용합니다. `cases[].summary`는 끝 마침표가 없는 문자열 2~3개이며 홈에서 목록으로 표시합니다. 상세 페이지는 사례 원문의 `문제`, `제약`, `역할`, `판단`, `수행`, `확인`, `근거` 절을 순서대로 표시하고 각 절 본문을 목록으로 표시합니다. 상세 페이지의 근거 링크는 원문의 `근거` 절을 따릅니다. 공개 메타는 `분류`, `범위`, `참여`, `사용자`만 허용하며 `분류`는 필수입니다. 내부 판단 정보는 비공개 검수 기록에서 관리합니다. [사례 작성 기준](CASE-CONTRACT.md)
 
-`site.intro`, `site.role`, `site.about`은 사이트의 소개 문구를 제공합니다. `site.public_work`는 화면에 표시할 공개 개발 자료의 `title`, `repository`, `summary`를 제공합니다. 각 `evidence_ref`는 `EVIDENCE.md`의 `공개 개발 자료` 절에 있는 앵커를 가리킵니다.
+`site.intro`와 `site.about`은 끝 마침표가 없는 문자열 배열입니다. 홈의 기본 소개 영역은 `site.role`과 `site.intro`를 사용하고, 소개 페이지는 `site.about`을 목록으로 표시합니다. `site.public_work`는 화면에 표시할 공개 개발 자료의 `title`, `repository`, `summary`를 제공합니다. 각 `evidence_ref`는 `EVIDENCE.md`의 `공개 개발 자료` 절에 있는 앵커를 가리킵니다.
 
 ## 제공 경로
 

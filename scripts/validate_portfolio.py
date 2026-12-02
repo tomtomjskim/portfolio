@@ -29,13 +29,14 @@ REQUIRED_FILES = {
 REQUIRED_CASE_HEADINGS = [
     "문제",
     "제약",
-    "본인 역할",
-    "판단과 이유",
+    "역할",
+    "판단",
     "수행",
-    "확인 방법과 결과",
-    "한계",
+    "확인",
     "근거",
 ]
+
+ALLOWED_META_LABELS = {"분류", "범위", "참여", "사용자"}
 
 FORBIDDEN_CASE_SECTIONS = {
     "## 면접 예상 질문",
@@ -101,6 +102,7 @@ PUBLIC_REPOSITORY_RE = re.compile(
     r"https://github\.com/tomtomjskim/(?!(?:\.{1,2})(?:/|$))[A-Za-z0-9_.-]+/?"
 )
 ASCII_ARROW_RE = re.compile(r"(?:-+|=+)>|<(?:-+|=+)")
+FINAL_PERIODS = (".", "\u3002", "\uff0e", "\uff61")
 
 
 def fail(errors: list[str]) -> None:
@@ -138,12 +140,37 @@ def nonempty_text(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def ends_with_period(value: str) -> bool:
+    return value.rstrip().endswith(FINAL_PERIODS)
+
+
+def validate_text_list(
+    value: Any,
+    field: str,
+    errors: list[str],
+    *,
+    minimum: int = 1,
+    maximum: int | None = None,
+) -> None:
+    if not isinstance(value, list):
+        errors.append(f"{field}는 문자열 목록이어야 함")
+        return
+    if len(value) < minimum or (maximum is not None and len(value) > maximum):
+        count = f"{minimum}~{maximum}개" if maximum is not None else f"{minimum}개 이상"
+        errors.append(f"{field}에는 항목이 {count} 필요함")
+    for index, item in enumerate(value):
+        if not nonempty_text(item):
+            errors.append(f"{field}[{index}]는 비어 있지 않은 문자열이어야 함")
+        elif ends_with_period(item):
+            errors.append(f"{field}[{index}] 끝에 마침표를 사용할 수 없음")
+
+
 def validate_short_text(value: Any, field: str, errors: list[str]) -> None:
     if not nonempty_text(value):
         errors.append(f"{field}는 비어 있지 않은 문자열이어야 함")
         return
 
-    if value.rstrip().endswith((".", "\u3002", "\uff0e", "\uff61")):
+    if ends_with_period(value):
         errors.append(f"{field} 끝에 마침표를 사용할 수 없음")
 
     arrow_names = {"ARROW", "ARROWS", "ARROWHEAD", "ARROWHEADS"}
@@ -230,9 +257,7 @@ def validate_site(site: Any, public_work_anchors: set[str], errors: list[str]) -
         return
 
     for field in ("intro", "about"):
-        values = site.get(field)
-        if not isinstance(values, list) or not values or not all(map(nonempty_text, values)):
-            errors.append(f"site.{field}는 비어 있지 않은 문장 목록이어야 함")
+        validate_text_list(site.get(field), f"site.{field}", errors)
     if not nonempty_text(site.get("role")):
         errors.append("site.role은 비어 있지 않은 문자열이어야 함")
 
@@ -270,8 +295,7 @@ def validate_case_fields(
     case: dict[str, Any], prefix: str, evidence_anchors: set[str], errors: list[str]
 ) -> list[str] | None:
     validate_short_text(case.get("title"), f"{prefix}.title", errors)
-    if not nonempty_text(case.get("summary")):
-        errors.append(f"{prefix}.summary는 비어 있지 않은 문자열이어야 함")
+    validate_text_list(case.get("summary"), f"{prefix}.summary", errors, minimum=2, maximum=3)
 
     meta = case.get("meta")
     if not isinstance(meta, list) or not meta:
@@ -284,13 +308,15 @@ def validate_case_fields(
                 errors.append(f"{item_prefix}는 label과 value를 가진 객체여야 함")
                 continue
             label = item["label"]
-            if not nonempty_text(label):
-                errors.append(f"{item_prefix}.label은 비어 있지 않은 문자열이어야 함")
+            if not isinstance(label, str) or label not in ALLOWED_META_LABELS:
+                errors.append(f"{item_prefix}.label은 분류·범위·참여·사용자 중 하나여야 함")
             else:
                 if label in labels:
                     errors.append(f"{item_prefix}.label 중복: {label}")
                 labels.add(label)
             validate_short_text(item["value"], f"{item_prefix}.value", errors)
+        if "분류" not in labels:
+            errors.append(f"{prefix}.meta에 분류 항목이 필요함")
 
     refs = case.get("evidence_refs")
     if not isinstance(refs, list) or not refs:
@@ -375,12 +401,16 @@ def validate_case_document(
             errors.append(f"{case_file}: '{name}' 절에 본문이 필요함")
         if name != "근거":
             for number, line in body:
+                item = line[2:]
                 if (
-                    not is_case_plain_text(line)
-                    or CASE_BLOCK_MARKUP_RE.match(line)
-                    or line.endswith("  ")
+                    not line.startswith("- ")
+                    or not is_case_plain_text(item)
+                    or CASE_BLOCK_MARKUP_RE.match(item)
+                    or item.endswith("  ")
                 ):
-                    errors.append(f"{case_file}:{number}: 사례 본문에는 일반 텍스트만 허용함")
+                    errors.append(f"{case_file}:{number}: 사례 본문에는 '- '로 시작하는 일반 텍스트 목록만 허용함")
+                elif ends_with_period(item):
+                    errors.append(f"{case_file}:{number}: 목록 항목 끝에 마침표를 사용할 수 없음")
             continue
 
         linked_anchors = []
@@ -389,6 +419,8 @@ def validate_case_document(
             if not match or not is_case_plain_text(match[1]):
                 errors.append(f"{case_file}:{number}: 근거 절에는 EVIDENCE.md 앵커 링크 목록만 허용함")
                 continue
+            if ends_with_period(match[1]):
+                errors.append(f"{case_file}:{number}: 근거 링크 문구 끝에 마침표를 사용할 수 없음")
             anchor = match[2]
             linked_anchors.append(anchor)
             if anchor not in evidence_anchors:
