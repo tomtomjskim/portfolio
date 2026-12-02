@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "content_role": "canonical-public-portfolio-source",
   "source_repository": "tomtomjskim/portfolio",
   "default_branch": "main",
@@ -35,68 +35,120 @@
   "cases": [
     {
       "order": 1,
+      "id": "practical-ai-automation",
+      "slug": "practical-ai-automation",
+      "title": "언어팩 번역 초안과 파일 변환을 나누기",
+      "file": "cases/practical-ai-automation.md",
+      "classification": "sanitized-actual-work",
+      "tracks": [
+        "ai-assisted-internal-tools"
+      ],
+      "summary": [
+        "언어별 번역 결과를 코드에 옮기는 반복 작업",
+        "로컬 LLM 번역 초안 생성, 규칙 기반 PHP 언어팩 생성·JSON 변환, 사람 검수로 구성한 작업 흐름"
+      ],
+      "meta": [
+        {
+          "label": "분류",
+          "value": "AI 적용 사례"
+        },
+        {
+          "label": "범위",
+          "value": "다국어 UI 언어팩"
+        },
+        {
+          "label": "사용자",
+          "value": "팀 프론트 개발자"
+        }
+      ],
+      "evidence_refs": [
+        "EV-LOCAL-I18N"
+      ]
+    },
+    {
+      "order": 2,
       "id": "commerce-change-impact",
       "slug": "commerce-change-impact",
-      "title": "커머스·물류 변경 영향 분석",
+      "title": "커머스·물류 상태 변경 경로를 따라가기",
       "file": "cases/commerce-change-impact.md",
       "classification": "sanitized-actual-work",
       "tracks": [
         "general-backend",
         "commerce-logistics"
       ],
-      "question": "사용자에게 보이는 한 화면의 상태가 DB·관리자·batch·외부 연동에 걸쳐 만들어질 때, 변경 범위를 어떻게 정할 것인가?",
-      "card": {
-        "problem": "화면 증상이 DB 상태·관리자·배치·외부 연동까지 이어짐",
-        "decision": "화면 수정 전에 상태 변경 주체와 후속 영향을 추적",
-        "evidence": "비식별화한 실무 사례와 프로젝트 검수 범위"
-      },
+      "summary": [
+        "관리자 처리·배치·외부 물류 응답에 따른 상태 변경 경로와 후속 처리 추적",
+        "외부 요청의 성공 응답과 실제 물류 처리 완료의 구분"
+      ],
+      "meta": [
+        {
+          "label": "분류",
+          "value": "업무 사례"
+        },
+        {
+          "label": "범위",
+          "value": "커머스·물류 시스템"
+        }
+      ],
       "evidence_refs": [
         "EV-CAREER-COMMERCE"
       ]
     },
     {
-      "order": 2,
+      "order": 3,
       "id": "mes-requirement-modeling",
       "slug": "mes-requirement-modeling",
-      "title": "제조 MES 요구사항 모델링",
+      "title": "MES 작업 순서를 입력·상태 조건으로 정리하기",
       "file": "cases/mes-requirement-modeling.md",
       "classification": "sanitized-actual-work",
       "tracks": [
         "general-backend",
         "mes-internal-systems"
       ],
-      "question": "“화면을 바꿔 달라”는 현장 요청이 실제로는 입력 순서·상태·조회·통계·권한·DB 관계의 변경일 때, 무엇을 기준으로 시스템 요구사항을 정의할 것인가?",
-      "card": {
-        "problem": "“화면 변경” 요청이 상태·조회·통계·권한 규칙을 숨김",
-        "decision": "실제 작업 순서를 시스템 조건으로 분해",
-        "evidence": "비식별화한 실무 사례와 현장 도입·지원 범위"
-      },
+      "summary": [
+        "현장 작업 순서를 기준으로 화면 변경 요청의 의미 해석",
+        "화면 동작부터 통계·보고서까지 구현 대상과 회귀 점검 범위 정리"
+      ],
+      "meta": [
+        {
+          "label": "분류",
+          "value": "업무 사례"
+        },
+        {
+          "label": "참여",
+          "value": "MES 개발·현장 도입·교육·원격지원"
+        }
+      ],
       "evidence_refs": [
         "EV-CAREER-MES"
       ]
-    },
-    {
-      "order": 3,
-      "id": "practical-ai-automation",
-      "slug": "practical-ai-automation",
-      "title": "실무형 AI 자동화",
-      "file": "cases/practical-ai-automation.md",
-      "classification": "sanitized-actual-work-with-public-rnd-support",
-      "tracks": [
-        "ai-assisted-internal-tools",
-        "general-backend"
-      ],
-      "question": "AI를 사용할 수 있는 업무라고 해서 전부 AI에 맡겨야 하는가? 자연어 처리, 규칙 기반 코드, 사람 검수의 책임을 어디서 나눌 것인가?",
-      "card": {
-        "problem": "번역·복사·언어팩 반영이 반복되고 소형 모델에 한계가 있음",
-        "decision": "자연어는 로컬 LLM, 파일 변환은 규칙 기반 코드, 최종 판단은 사람",
-        "evidence": "실제 반복 사용한 언어팩 작업 흐름과 공개 검증 원칙"
-      },
-      "evidence_refs": [
-        "EV-LOCAL-I18N",
-        "EV-CODEX-WORKFLOW",
-        "EV-STACKFORGE"
-      ]
     }
-  ]
+  ],
+  "site": {
+    "intro": [
+      "PHP/MySQL 기반 커머스·물류·MES 업무시스템 개발·운영",
+      "업무 흐름에서 AI가 맡을 일과 사람이 판단할 일을 나누는 사내 AX 업무 지향"
+    ],
+    "role": "PHP/MySQL 백엔드 개발자",
+    "about": [
+      "커머스 상품·재고·주문·결제·클레임·배송 기능 경험",
+      "커머스 관리자·API 기능 경험",
+      "물류 입고·출고·배송비·통관·운송장 기능 경험",
+      "MES 생산·공정·품질·재고 기능 개발과 현장 도입·교육·원격지원 참여"
+    ],
+    "public_work": [
+      {
+        "evidence_ref": "EV-HARNESS-KIT",
+        "title": "harness-kit",
+        "repository": "https://github.com/tomtomjskim/harness-kit",
+        "summary": "지침·Hook·권한·작업 흐름의 모듈 관리와 규칙 기반 설정 생성 도구"
+      },
+      {
+        "evidence_ref": "EV-CODEX-WORKFLOW",
+        "title": "codex-workflow-skills",
+        "repository": "https://github.com/tomtomjskim/codex-workflow-skills",
+        "summary": "작업 범위 설정·근거 기반 독립 검토·완료 조건 확인을 위한 작업 규칙"
+      }
+    ]
+  }
 }
